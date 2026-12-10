@@ -1,0 +1,17 @@
+BFS(s): // Xuất phát tại đỉnh s
+    create queue q
+    q.enqueue(s)             // Đưa đỉnh xuất phát vào hàng đợi
+    marked[s] = true         // Đánh dấu s đã thăm ngay khi đưa vào queue
+    distTo[s] = 0            // Khoảng cách từ s đến chính nó bằng 0
+
+    while !q.isEmpty() {     // Lặp khi hàng đợi vẫn còn phần tử
+        v = q.dequeue()      // Lấy đỉnh đầu hàng đợi ra để xét
+        for each w in adj[v] {
+            if marked[w] == false {
+                marked[w] = true             // Đánh dấu ngay để tránh đưa vào queue nhiều lần
+                distTo[w] = distTo[v] + 1    // Cập nhật đường đi ngắn nhất (số cạnh)
+                edgeTo[w] = v                // Lưu đỉnh cha v để truy vết
+                q.enqueue(w)                 // Đưa w vào cuối hàng đợi
+            }
+        }
+    }
