@@ -1,0 +1,10 @@
+ConnectedComponent() {
+    cnt = 0;                       // Khởi tạo số thành phần liên thông ban đầu của đồ thị = 0
+    for (int i = 1; i <= n; i++) { // Lặp qua tất cả các đỉnh của đồ thị từ 1 đến n
+        if (!visited[i]) {         // Nếu đỉnh i chưa được thăm -> phát hiện một cụm liên thông mới
+            ++cnt;                 // Tăng số thành phần liên thông lên 1
+            dfs(i);                // Gọi dfs(i) (hoặc bfs(i)) để loang và đánh dấu toàn bộ đỉnh cùng cụm với i
+        }
+    }
+    return cnt;                    // Trả về tổng số thành phần liên thông đếm được
+}
