@@ -1,0 +1,8 @@
+DFS(v) :
+marked[v]=true
+  for each w in adj(v){  //Chức năng: Lần lượt kiểm tra mọi đỉnh w nối trực tiếp với v thông qua danh sách kề adj[v]
+  if marked[w]=false{
+  edgeto[w]=v
+  DFS(w)
+  }
+}
