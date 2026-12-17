@@ -1,0 +1,33 @@
+Prim(G, s):
+  MST = empty set
+
+  for each vertex v in G {
+    mark[v] = false
+  }
+
+  create an empty min-priority queue PQ     // (+) ghi rõ Min-PQ (ưu tiên trọng số nhỏ nhất)
+
+  mark[s] = true
+  for each vertex v in adj[s] {
+    insert(PQ, (s, v, w(s, v)))             // (+) dùng đúng trọng số w(s, v)
+  }
+
+  while (PQ is not empty AND |MST| < V - 1) {
+    (u, v, uv_weight) = extractMin(PQ)      // (+) đổi tên biến để không đè lên w(v, x)
+
+    if mark[v] == false {
+      MST = MST ∪ {(u, v)}
+      mark[v] = true
+
+      for each vertex x in adj[v] {         // (+) đưa VÀO TRONG if mark[v] == false
+        if mark[x] == false {               // (+) kiểm tra x (không phải v) và dùng ==
+          insert(PQ, (v, x, w(v, x)))       // (+) truyền đúng trọng số của cạnh (v, x)
+        }
+      }
+    }
+  }
+
+  if |MST| < V - 1 {                        // (+) phát hiện đồ thị không liên thông
+    print("Graph is disconnected - MST covers only the component of s")
+  }
+  return MST
