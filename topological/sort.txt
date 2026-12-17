@@ -1,0 +1,42 @@
+// Quy ước 3 trạng thái:
+// 0 (Trắng): Chưa thăm
+// 1 (Xám):   Đang duyệt (còn nằm trên Call Stack, chưa thoát DFS)
+// 2 (Đen):   Đã xong (đã duyệt hết con và đã push vào stack)
+
+DFS(G, v):
+  mark[v] = 1                         // (+) đổi true thành 1 (Đang duyệt)
+  for each w in adj(v) {
+    if mark[w] == 0 {                 // (+) đổi false thành 0
+      edgeto[w] = v                   // (tùy chọn, bỏ được)
+      DFS(G, w)
+      if hasCycle == true { return }  // (+) thoát sớm nếu nhánh con đã thấy chu trình
+    }
+    else if mark[w] == 1 {            // (+) gặp lại đỉnh Đang duyệt -> CÓ CHU TRÌNH
+      hasCycle = true
+      return
+    }
+  }
+  mark[v] = 2                         // (+) đánh dấu Đã xong ngay trước khi push
+  push stack(v)
+
+toposort(G):
+  for each vertex v in G {
+    mark[v] = 0                       // (+) đổi false thành 0
+  }
+  stack = empty stack
+  hasCycle = false                    // (+) thêm cờ kiểm tra chu trình
+
+  for each vertex v in G {
+    if mark[v] == 0 {                 // (+) đổi false thành 0
+      DFS(G, v)
+      if hasCycle == true {           // (+) phát hiện chu trình thì dừng, không in stack
+        print("Graph has a cycle - cannot topological sort")
+        return
+      }
+    }
+  }
+
+  while (stack is not empty) {
+    v = pop(stack)
+    print(v)
+  }
