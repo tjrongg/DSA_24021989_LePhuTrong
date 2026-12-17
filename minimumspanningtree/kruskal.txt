@@ -1,0 +1,40 @@
+MakeSet(v):                               // (+) bổ sung rõ thân hàm khởi tạo
+  parent[v] = v
+
+// Tìm đỉnh đại diện (gốc) của tập hợp chứa x, kèm nén đường đi
+Find(x):                                  // (+) đổi tham số u thành x
+  if parent[x] != x {                     // (+) thống nhất parent[...]
+    parent[x] = Find(parent[x])           // (+) thống nhất Find chữ hoa
+  }
+  return parent[x]
+
+// Gộp 2 tập hợp chứa x và y thành một qua gốc đại diện
+Union(x, y):
+  rootX = Find(x)
+  rootY = Find(y)
+  if rootX != rootY {
+    parent[rootY] = rootX                 // (+) thống nhất parent chữ thường
+  }
+
+Kruskal(G):
+  MST = empty set
+  sort all edges E by increasing weight   // (+) sửa lỗi chính tả increasing
+
+  for each vertex v in G {
+    MakeSet(v)
+  }
+
+  for each edge (u, v) in E {             // (+) lặp theo cạnh (u, v), không phải vertex v
+    if Find(u) != Find(v) {               // (+) bổ sung ngoặc nhọn { } bao trọn khối lệnh
+      MST = MST ∪ {(u, v)}
+      Union(u, v)
+      if |MST| == V - 1 {
+        break
+      }
+    }
+  }
+
+  if |MST| < V - 1 {                      // (+) xử lý an toàn trường hợp đồ thị không liên thông
+    print("Graph is disconnected - returned Minimum Spanning Forest")
+  }
+  return MST
